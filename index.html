@@ -102,6 +102,38 @@ main{max-width:900px;margin:0 auto;padding:14px max(4vw,14px) 32px}
 .homedino{display:flex;flex-direction:column;align-items:center;margin-bottom:6px}
 .homedino .dino{width:clamp(130px,34vw,190px)}
 .homedino .hello{background:var(--card);border-radius:24px;padding:10px 20px;box-shadow:0 5px 0 var(--sh);margin:0 0 10px}
+/* ---- 장난감 느낌 버튼·카드, 부드러운 전환 ---- */
+body{background:radial-gradient(circle at 20% 10%,light-dark(#d4f3dc,#1d4535) 0,transparent 45%),radial-gradient(circle at 85% 90%,light-dark(#a9dfb8,#123026) 0,transparent 50%),var(--bg)}
+.top h1{text-shadow:0 3px 0 light-dark(#fff,#0e241b)}
+.card{border:4px solid light-dark(rgba(255,255,255,.9),rgba(255,255,255,.08));box-shadow:0 10px 0 var(--sh),0 22px 34px rgba(20,70,40,.16);background-image:radial-gradient(light-dark(rgba(120,90,40,.05),rgba(255,255,255,.04)) 1px,transparent 1.2px);background-size:7px 7px}
+.big,.mb,.tl,.tabs button{position:relative;background-image:linear-gradient(180deg,rgba(255,255,255,.38) 0,rgba(255,255,255,.1) 46%,rgba(0,0,0,.05) 100%);text-shadow:0 2px 0 rgba(0,0,0,.18);transition:transform .2s cubic-bezier(.3,1.7,.5,1),box-shadow .2s}
+.big::after,.mb::after,.tl::after,.tabs button::after{content:"";position:absolute;left:8%;right:8%;top:5px;height:16%;border-radius:99px;background:rgba(255,255,255,.22);pointer-events:none}
+.big:active,.tl:active,.tabs button:active{transform:translateY(5px) scale(.96);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.mb{border-radius:32px}
+.mb:active{transform:translateY(6px) scale(.98);box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.mb .ic{box-shadow:inset 0 -3px 0 rgba(0,0,0,.08);text-shadow:none}
+.wcard,.opt,.bigsyl{border:3px solid light-dark(#fff,rgba(255,255,255,.1));box-shadow:0 6px 0 var(--sh),inset 0 -5px 0 rgba(0,0,0,.04)}
+.opt{transition:transform .2s cubic-bezier(.3,1.7,.5,1),box-shadow .2s,background .2s}
+.opt:active{transform:translateY(5px) scale(.96);box-shadow:0 1px 0 var(--sh)}
+.syl{border:3px solid light-dark(#fff3dd,rgba(255,255,255,.1));transition:transform .25s cubic-bezier(.3,1.8,.5,1),background .2s}
+.syl:active{transform:scale(.92)}
+.syl.hit{transform:scale(1.14) rotate(-3deg)}
+.qrow .q::before{content:"";position:absolute;left:-12px;top:50%;margin-top:-10px;border:10px solid transparent;border-right:14px solid var(--tile);border-left:0}
+.homedino .hello{position:relative}
+.homedino .hello::after{content:"";position:absolute;left:50%;bottom:-14px;margin-left:-10px;border:10px solid transparent;border-top:14px solid var(--card);border-bottom:0}
+.dino{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-1.5deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.94)}}
+@keyframes popin{from{opacity:0;transform:scale(.5) rotate(-8deg)}}
+#stage{transition:opacity .18s,transform .18s}
+#stage.out{opacity:0;transform:translateY(10px) scale(.99)}
+.card,.homedino{animation:rise .42s cubic-bezier(.2,.9,.3,1.15) backwards}
+.mb,.opt,.tl,.wcard{animation:rise .45s cubic-bezier(.2,.9,.3,1.25) backwards}
+.mb:nth-child(1){animation-delay:.08s}.mb:nth-child(2){animation-delay:.16s}.mb:nth-child(3){animation-delay:.24s}
+.wcard:nth-child(1),.opt:nth-child(1),.tl:nth-child(1){animation-delay:.12s}
+.wcard:nth-child(2),.opt:nth-child(2),.tl:nth-child(2){animation-delay:.2s}
+.opt:nth-child(3),.tl:nth-child(3),.swap .wcard:nth-child(3){animation-delay:.28s}
+.bigsyl{animation:popin .5s cubic-bezier(.2,.9,.3,1.5) .05s backwards}
 footer{max-width:900px;margin:0 auto;padding:0 max(4vw,14px) 28px;color:var(--soft);font-size:15px;line-height:1.6}
 @media(max-width:420px){.opt{min-height:112px}.tl{min-width:84px;min-height:84px}}
 </style>
@@ -167,9 +199,9 @@ function celebrate(){
   const p=document.createElement('div');p.className='praise';p.textContent=rnd(PRAISE);document.body.appendChild(p);
   setTimeout(()=>{p.remove();b.innerHTML=''},1300);setStars(stars+1);return p.textContent;
 }
-function wob(el){const d=document.getElementById('dino');if(d){d.src=DINO_NO;clearTimeout(window._dt);window._dt=setTimeout(()=>{if(d.isConnected&&d.src===DINO_NO)d.src=DINO},1600);d.classList.remove('happy','oops');void d.getBoundingClientRect();d.classList.add('oops')}el.classList.remove('no');void el.offsetWidth;el.classList.add('no')}
+function wob(el){const d=document.getElementById('dino');if(d){d.src=DINO_NO;clearTimeout(window._dt);window._dt=setTimeout(()=>{if(d.isConnected&&d.src===DINO_NO){d.src=DINO;d.classList.remove('oops')}},1600);d.classList.remove('happy','oops');void d.getBoundingClientRect();d.classList.add('oops')}el.classList.remove('no');void el.offsetWidth;el.classList.add('no')}
 let timer=0;
-const next=(fn,ms)=>{clearTimeout(timer);timer=setTimeout(()=>{if(!$('#tabs').hidden)fn()},ms||1900)};
+const next=(fn,ms)=>{clearTimeout(timer);timer=setTimeout(()=>{if(!$('#tabs').hidden)swap(fn)},ms||1900)};
 const pickNew=(list,key)=>{let x,n=0;do{x=rnd(list);n++}while(key(x)===last&&n<10);last=key(x);return x};
 
 /* 1. 같은 글자 찾기 */
@@ -181,7 +213,7 @@ function playSame(){
     <div class="row"><button class="big p" id="hint">🔊 낱말 듣기</button><button class="big" id="skip">다른 문제 ▶</button></div></section>`;
   stage.querySelectorAll('.emo').forEach(e=>e.onclick=()=>say(e.dataset.say));
   $('#hint').onclick=()=>say(a+', '+b);
-  $('#skip').onclick=playSame;
+  $('#skip').onclick=()=>swap(playSame);
   stage.querySelectorAll('.syl').forEach(t=>t.onclick=()=>{
     if(busy)return;
     if(t.dataset.c===c){busy=true;stage.querySelectorAll(`.syl[data-c="${c}"]`).forEach(x=>x.classList.add('hit'));
@@ -202,7 +234,7 @@ function playFirst(){
     <div class="opts">${opts.map(w=>`<button class="opt" data-w="${w}"><span class="e">${E[w]}</span><span class="w"></span></button>`).join('')}</div>
     <div class="row"><button class="big p" id="hint">🔊 힌트</button><button class="big" id="skip">다른 문제 ▶</button></div></section>`;
   $('#hint').onclick=()=>say(f+'! '+ro(f)+' 시작하는 말',0.75);
-  $('#skip').onclick=playFirst;
+  $('#skip').onclick=()=>swap(playFirst);
   stage.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{
     if(busy)return;const w=o.dataset.w;
     if(w[0]===f){busy=true;o.classList.add('ok');o.querySelector('.w').innerHTML=`<b>${w[0]}</b>${w.slice(1)}`;
@@ -225,11 +257,11 @@ function playSwap(){
       <span class="arrow">➜</span>
       <div class="wcard goal"><button class="emo" id="eb">${E[b]}</button><div class="word" style="visibility:hidden">${wordHTML(b,-1)}</div></div>
     </div>
-    <div class="tiles">${tiles.map((s,i)=>`<button class="tl" data-s="${s}" style="background:${COL[(i+1)%4]}">${s}</button>`).join('')}</div>
+    <div class="tiles">${tiles.map((s,i)=>`<button class="tl" data-s="${s}" style="background-color:${COL[(i+1)%4]}">${s}</button>`).join('')}</div>
     <div class="row"><button class="big p" id="hint">🔊 다시 듣기</button><button class="big" id="skip">다른 문제 ▶</button></div></section>`;
   const ask=()=>say(`${a}에서 ${obj(S(a)[k])} 바꿔서 ${obj(b)} 만들어 볼까?`);
   $('#ea').onclick=()=>say(a);$('#eb').onclick=()=>say(b);
-  $('#hint').onclick=ask;$('#skip').onclick=playSwap;
+  $('#hint').onclick=ask;$('#skip').onclick=()=>swap(playSwap);
   stage.querySelectorAll('.tl').forEach(t=>t.onclick=()=>{
     if(busy)return;const s=t.dataset.s;
     if(s===right){busy=true;$('#wa').innerHTML=S(b).map((x,i)=>`<span class="syl${i===k?' hit':''}" style="color:${COL[i%4]}">${x}</span>`).join('');
@@ -239,16 +271,17 @@ function playSwap(){
   ask();
 }
 
+function swap(fn){stage.classList.add('out');setTimeout(()=>{fn();stage.classList.remove('out')},180)}
 const MODES={same:[playSame,'같은 글자 찾기','고 ⇄ 고','var(--c2)'],first:[playFirst,'첫 글자 보고 고르기','사 → 🍎','var(--c3)'],swap:[playSwap,'글자 바꾸기','과 → 자','var(--c4)']};
 function home(){
   busy=true;clearTimeout(timer);try{speechSynthesis.cancel()}catch(e){}
   $('#tabs').hidden=true;
-  stage.innerHTML=`<div class="homedino"><p class="hello">오늘은 무슨 놀이 할까?</p><img class="dino" src="${DINO}" alt="아기 트리케라톱스"></div><div class="menu">${Object.entries(MODES).map(([k,m])=>`<button class="mb" data-m="${k}" style="background:${m[3]}"><span class="ic">${m[2]}</span><span class="t">${m[1]}</span></button>`).join('')}</div>`;
-  stage.querySelectorAll('.mb').forEach(b=>b.onclick=()=>go(b.dataset.m));
+  stage.innerHTML=`<div class="homedino"><p class="hello">오늘은 무슨 놀이 할까?</p><img class="dino" src="${DINO}" alt="아기 트리케라톱스"></div><div class="menu">${Object.entries(MODES).map(([k,m])=>`<button class="mb" data-m="${k}" style="background-color:${m[3]}"><span class="ic">${m[2]}</span><span class="t">${m[1]}</span></button>`).join('')}</div>`;
+  stage.querySelectorAll('.mb').forEach(b=>b.onclick=()=>swap(()=>go(b.dataset.m)));
   window.scrollTo(0,0);
 }
 function go(m){mode=m;last='';$('#tabs').hidden=false;$('#now').textContent=MODES[m][1];MODES[m][0]();window.scrollTo(0,0)}
-$('#home').onclick=home;
+$('#home').onclick=()=>swap(home);
 setStars(stars);
 home();
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
