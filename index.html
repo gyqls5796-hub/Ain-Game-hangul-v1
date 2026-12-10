@@ -211,7 +211,7 @@ const pickNew=(list,key)=>{let x,n=0;do{x=rnd(list);n++}while(key(x)===last&&n<1
 /* 1. 같은 글자 찾기 */
 function playSame(){
   busy=false;let [a,b,c]=pickNew(SAME,x=>x.join());if(Math.random()<.5)[a,b]=[b,a];
-  const wc=(w,side)=>`<div class="wcard"><button class="emo" data-say="${w}">${pic(w)}</button><div class="word">${S(w).map((s,i)=>`<button class="syl" data-c="${s}" data-side="${side}" style="color:${COL[i%4]}">${s}</button>`).join('')}</div></div>`;
+  const wc=(w,side)=>`<div class="wcard"><button class="emo" data-say="${w}">${pic(w)}</button><div class="word">${S(w).map((s,i)=>`<button class="syl" data-c="${s}" data-side="${side}">${s}</button>`).join('')}</div></div>`;
   stage.innerHTML=`<section class="card"><div class="qrow"><img class="dino" id="dino" src="${DINO}" alt="아기 트리케라톱스"><p class="q">두 낱말에 똑같이 생긴 글자가 있어요. 어디 있을까?</p></div>
     <div class="pair">${wc(a,0)}${wc(b,1)}</div>
     <div class="row"><button class="big p" id="hint">🔊 낱말 듣기</button><button class="big" id="skip">다른 문제 ▶</button></div></section>`;
@@ -254,7 +254,7 @@ function playSwap(){
   const right=S(b)[k];
   const wrong=shuffle(ALLSYL.filter(s=>s!==right&&s!==S(a)[k])).slice(0,2);
   const tiles=shuffle([right,...wrong]);
-  const wordHTML=(w,slot)=>S(w).map((s,i)=>`<span class="syl${i===slot?' slot':''}" style="color:${COL[i%4]}">${s}</span>`).join('');
+  const wordHTML=(w,slot)=>S(w).map((s,i)=>`<span class="syl${i===slot?' slot':''}">${s}</span>`).join('');
   stage.innerHTML=`<section class="card"><div class="qrow"><img class="dino" id="dino" src="${DINO}" alt="아기 트리케라톱스"><p class="q">빨간 칸 글자를 바꿔서 ${obj(b)} 만들어 볼까?</p></div>
     <div class="swap">
       <div class="wcard"><button class="emo" id="ea">${pic(a)}</button><div class="word" id="wa">${wordHTML(a,k)}</div></div>
@@ -268,7 +268,7 @@ function playSwap(){
   $('#hint').onclick=ask;$('#skip').onclick=()=>swap(playSwap);
   stage.querySelectorAll('.tl').forEach(t=>t.onclick=()=>{
     if(busy)return;const s=t.dataset.s;
-    if(s===right){busy=true;$('#wa').innerHTML=S(b).map((x,i)=>`<span class="syl${i===k?' hit':''}" style="color:${COL[i%4]}">${x}</span>`).join('');
+    if(s===right){busy=true;$('#wa').innerHTML=S(b).map((x,i)=>`<span class="syl${i===k?' hit':''}">${x}</span>`).join('');
       $('#ea').innerHTML=pic(b);celebrate();sfx('ok');setTimeout(()=>say(`${wi(a)} ${b}!`,0.85),550);next(playSwap,2600)}
     else{wob(t);sfx('no');const made=S(a).map((x,i)=>i===k?s:x).join('');say(made+'? 다시 해볼까?')}
   });
