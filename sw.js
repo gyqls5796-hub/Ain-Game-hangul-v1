@@ -1,5 +1,5 @@
 // 한글 놀이 오프라인 저장. 게임을 고치면 아래 버전 숫자를 올려 주세요.
-const CACHE = 'hangul-play-v2';
+const CACHE = 'hangul-play-v3';
 const FILES = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
